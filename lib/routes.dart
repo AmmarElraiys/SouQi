@@ -8,12 +8,11 @@ import 'package:ecommerce_app/view/screen/auth/forgetpassword/success_resetpassw
 import 'package:ecommerce_app/view/screen/auth/success_signup.dart';
 import 'package:ecommerce_app/view/screen/auth/forgetpassword/verifycode.dart';
 import 'package:ecommerce_app/view/screen/auth/verifycodesignup.dart';
-import 'package:ecommerce_app/view/screen/home.dart';
 import 'package:ecommerce_app/view/screen/home_screen.dart';
+import 'package:ecommerce_app/view/screen/items.dart';
 import 'package:ecommerce_app/view/screen/language.dart';
 import 'package:ecommerce_app/view/screen/onboarding/onboarding.dart';
 import 'package:ecommerce_app/view/screen/test_screen.dart';
-// import 'package:ecommerce_app/view/screen/test_screen.dart';
 import 'package:get/get.dart';
 
 List<GetPage<dynamic>>? routes = [
@@ -32,5 +31,7 @@ List<GetPage<dynamic>>? routes = [
   GetPage(name: AppRoutes.successsignup, page: () => SuccessSignup()),
   GetPage(name: AppRoutes.verifycodesignup, page: () => VerifycodeSignUp()),
   GetPage(name: AppRoutes.home, page: () => HomeScreen()),
+  GetPage(name: AppRoutes.items, page: () => Items()),
+
   GetPage(name: AppRoutes.test, page: () => TestScreen()),
 ];

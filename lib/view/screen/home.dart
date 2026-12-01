@@ -26,32 +26,23 @@ class Home extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 // Header
-                CustomappbarhomeWidget(
-                  title: 'مرحباً بك 👋',
-                  text: 'اكتشف عالم سوقي',
-                ),
+                CustomappbarhomeWidget(title: '83'.tr, text: '84'.tr),
                 // Search
-                CustomSearchHomeWidget(
-                  title: 'ابحث عن منتجك المفضل...',
-                  onPressedSearch: () {},
-                ),
+                CustomSearchHomeWidget(title: '85'.tr, onPressedSearch: () {}),
                 // Promotional banner
                 CustomPromotionalBannerWidget(
-                  title: 'عروض مميزة لك!',
-                  text: 'اكتشف منتجاتك المفضلة\nبأفضل الأسعار',
-                  texttwo: 'تسوق الآن',
+                  title: '86'.tr,
+                  text: '87'.tr,
+                  texttwo: '88'.tr,
                   onPressed: () {},
                 ),
                 // Categories
-                CustomProductsHomeWidget(action: 'الأقسام', title: 'عرض الكل'),
+                CustomProductsHomeWidget(action: '89'.tr, title: '90'.tr),
                 const SizedBox(height: 16),
                 CustomListCategoriesHomeWidget(),
                 const SizedBox(height: 28),
                 // Products
-                CustomProductsHomeWidget(
-                  action: 'الأكثر مبيعاً',
-                  title: 'عرض الكل',
-                ),
+                CustomProductsHomeWidget(action: '91'.tr, title: '92'.tr),
                 const SizedBox(height: 16),
 
                 CustomItemsDiscountWidget(),

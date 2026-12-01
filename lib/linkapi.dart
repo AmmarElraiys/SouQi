@@ -21,6 +21,9 @@ class AppLink {
   // ========================= Home ======================================
 
   static const String hmoe = "$server/home.php";
+  // ========================= Items ======================================
+  static const String itemsserver = "$server/items";
+  static const String items = "$itemsserver/items.php";
 }
 
 // class AppLink {

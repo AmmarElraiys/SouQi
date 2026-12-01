@@ -1,5 +1,6 @@
 import 'package:ecommerce_app/controller/home_controller.dart';
 import 'package:ecommerce_app/core/constant/color.dart';
+import 'package:ecommerce_app/core/functions/translate_database.dart';
 import 'package:ecommerce_app/data/model/categories_model.dart';
 import 'package:ecommerce_app/linkapi.dart';
 import 'package:flutter/material.dart';
@@ -18,6 +19,7 @@ class CustomListCategoriesHomeWidget extends GetView<HomeControllerImp> {
         scrollDirection: Axis.horizontal,
         itemBuilder: (context, index) {
           return CategoryCardModel(
+            i: index,
             categoriesModel: CategoriesModel.fromJson(
               controller.categories[index],
             ),
@@ -28,10 +30,15 @@ class CustomListCategoriesHomeWidget extends GetView<HomeControllerImp> {
   }
 }
 
-class CategoryCardModel extends StatelessWidget {
+class CategoryCardModel extends GetView<HomeControllerImp> {
   final CategoriesModel categoriesModel;
+  final int? i;
 
-  const CategoryCardModel({super.key, required this.categoriesModel});
+  const CategoryCardModel({
+    super.key,
+    required this.categoriesModel,
+    required this.i,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -48,20 +55,32 @@ class CategoryCardModel extends StatelessWidget {
               color: Colors.grey[200],
               borderRadius: BorderRadius.circular(18),
             ),
-            child: Padding(
-              padding: const EdgeInsets.all(10.0),
-              child: SvgPicture.network(
-                "${AppLink.imagesCategories}/${categoriesModel.categoriesImage}",
-                colorFilter: const ColorFilter.mode(
-                  AppColor.primary,
-                  BlendMode.srcIn,
+            child: InkWell(
+              onTap: () {
+                controller.goToItems(
+                  controller.categories,
+                  i!,
+                  categoriesModel.categoriesId.toString(),
+                );
+              },
+              child: Padding(
+                padding: const EdgeInsets.all(10.0),
+                child: SvgPicture.network(
+                  "${AppLink.imagesCategories}/${categoriesModel.categoriesImage}",
+                  colorFilter: const ColorFilter.mode(
+                    AppColor.primary,
+                    BlendMode.srcIn,
+                  ),
                 ),
               ),
             ),
           ),
           const SizedBox(height: 8),
           Text(
-            categoriesModel.categoriesNameAr ?? '',
+            translateDatabase(
+              categoriesModel.categoriesNameAr,
+              categoriesModel.categoriesName,
+            ),
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
             textAlign: TextAlign.center,

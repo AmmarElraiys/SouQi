@@ -1,4 +1,5 @@
 import 'package:ecommerce_app/controller/home_controller.dart';
+import 'package:ecommerce_app/core/functions/translate_database.dart';
 import 'package:ecommerce_app/data/model/items_model.dart';
 import 'package:ecommerce_app/linkapi.dart';
 import 'package:flutter/material.dart';
@@ -31,6 +32,16 @@ class CustomItemsDiscountModel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final String productName = translateDatabase(
+      itemsModel.itemsNameAr,
+      itemsModel.itemsName,
+    );
+
+    final String displayName = productName.isNotEmpty
+        ? productName
+        : 'product'.tr; // أو 'المنتج'
+
+    final int discount = int.tryParse('${itemsModel.itemsDiscount ?? 0}') ?? 0;
     return Container(
       width: 300, // عرض أكبر قليلاً ليكون بانر عريض ومناسب
       margin: const EdgeInsets.only(left: 12), // مسافة بين البانرات
@@ -89,10 +100,11 @@ class CustomItemsDiscountModel extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(height: 4),
+
                   Text(
-                    (int.tryParse(itemsModel.itemsDiscount ?? '0') ?? 0) > 0
-                        ? "خصم يصل إلى ${itemsModel.itemsDiscount}% على ${itemsModel.itemsNameAr ?? 'المنتج'}"
-                        : "عرض مميز على ${itemsModel.itemsNameAr ?? 'المنتج'}",
+                    discount > 0
+                        ? "${"93".tr} $discount% - $displayName"
+                        : "${"94".tr} - $displayName",
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(

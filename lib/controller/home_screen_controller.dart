@@ -10,16 +10,16 @@ class HomeScreenControllerImp extends HomeScreenController {
   int currentpage = 0;
   List<Widget> pages = [
     const Home(),
-    const Center(child: Text('المفضلة')),
-    const Center(child: Text('سلة التسوق')),
-    const Center(child: Text('الاعدادات')),
-    const Center(child: Text('حسابي')),
+    Center(child: Text('97'.tr)),
+    Center(child: Text('98'.tr)),
+    Center(child: Text('99'.tr)),
+    Center(child: Text('100'.tr)),
   ];
   final navItems = [
-    {'icon': Icons.home_outlined, 'label': 'الرئيسية'},
-    {'icon': Icons.favorite_border, 'label': 'المفضلة'},
-    {'icon': Icons.settings_outlined, 'label': 'الاعدادات'},
-    {'icon': Icons.person_outline, 'label': 'حسابي'},
+    {'icon': Icons.home_outlined, 'label': '101'.tr},
+    {'icon': Icons.favorite_border, 'label': '97'.tr},
+    {'icon': Icons.settings_outlined, 'label': '99'.tr},
+    {'icon': Icons.person_outline, 'label': '100'.tr},
   ];
   @override
   changePage(int i) {
