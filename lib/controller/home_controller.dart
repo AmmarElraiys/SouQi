@@ -1,12 +1,17 @@
 import 'package:ecommerce_app/core/class/statusrequest.dart';
+import 'package:ecommerce_app/core/constant/approutes.dart';
 import 'package:ecommerce_app/core/functions/handlingdata.dart';
 import 'package:ecommerce_app/core/services/services.dart';
 import 'package:ecommerce_app/data/datasource/remote/home_data.dart';
 import 'package:get/get.dart';
 
 abstract class HomeController extends GetxController {
+  // ignore: strict_top_level_inference
   initialData();
+  // ignore: strict_top_level_inference
   getData();
+  // ignore: strict_top_level_inference
+  goToItems(List catigories, int setectcat, String catid);
 }
 
 class HomeControllerImp extends HomeController {
@@ -44,5 +49,17 @@ class HomeControllerImp extends HomeController {
     initialData();
     getData();
     super.onInit();
+  }
+
+  @override
+  goToItems(catigories, setectcat, catid) {
+    Get.toNamed(
+      AppRoutes.items,
+      arguments: {
+        'catigories': catigories,
+        'setectcat': setectcat,
+        'catid': catid,
+      },
+    );
   }
 }
