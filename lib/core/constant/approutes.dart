@@ -13,4 +13,5 @@ class AppRoutes {
   static const String test = '/testscren';
   static const String home = '/home';
   static const String items = '/items';
+  static const String productdetails = '/productdetails';
 }
