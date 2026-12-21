@@ -1,7 +1,9 @@
 import 'package:ecommerce_app/core/class/statusrequest.dart';
+import 'package:ecommerce_app/core/constant/approutes.dart';
 import 'package:ecommerce_app/core/functions/handlingdata.dart';
 import 'package:ecommerce_app/core/services/services.dart';
 import 'package:ecommerce_app/data/datasource/remote/items_data.dart';
+import 'package:ecommerce_app/data/model/items_model.dart';
 import 'package:get/get.dart';
 
 abstract class ItemsController extends GetxController {
@@ -9,7 +11,10 @@ abstract class ItemsController extends GetxController {
   intialData();
   // ignore: strict_top_level_inference
   changeCat(int? val, String catidval);
+  // ignore: non_constant_identifier_names, strict_top_level_inference
   getItems(String Categoriid);
+  // ignore: strict_top_level_inference
+  goToPageProductDetails(ItemsModel itmesModel);
 }
 
 class ItemsControllerImp extends ItemsController {
@@ -58,5 +63,13 @@ class ItemsControllerImp extends ItemsController {
       }
     }
     update();
+  }
+
+  @override
+  goToPageProductDetails(ItemsModel itmesModel) {
+    Get.toNamed(
+      AppRoutes.productdetails,
+      arguments: {"itemsmodel": itmesModel},
+    );
   }
 }

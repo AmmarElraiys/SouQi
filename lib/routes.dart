@@ -12,12 +12,13 @@ import 'package:ecommerce_app/view/screen/home_screen.dart';
 import 'package:ecommerce_app/view/screen/items.dart';
 import 'package:ecommerce_app/view/screen/language.dart';
 import 'package:ecommerce_app/view/screen/onboarding/onboarding.dart';
+import 'package:ecommerce_app/view/screen/product_details.dart';
 import 'package:ecommerce_app/view/screen/test_screen.dart';
 import 'package:get/get.dart';
 
 List<GetPage<dynamic>>? routes = [
   GetPage(name: '/', page: () => Language(), middlewares: [Mymiddleware()]),
-  // GetPage(name: '/', page: () => TestScreen()),
+  // GetPage(name: '/', page: () => ProductDetails()),
   GetPage(name: AppRoutes.login, page: () => Login()),
   GetPage(name: AppRoutes.onBoarding, page: () => OnBoarding()),
   GetPage(name: AppRoutes.signup, page: () => Signup()),
@@ -32,6 +33,7 @@ List<GetPage<dynamic>>? routes = [
   GetPage(name: AppRoutes.verifycodesignup, page: () => VerifycodeSignUp()),
   GetPage(name: AppRoutes.home, page: () => HomeScreen()),
   GetPage(name: AppRoutes.items, page: () => Items()),
+  GetPage(name: AppRoutes.productdetails, page: () => ProductDetails()),
 
   GetPage(name: AppRoutes.test, page: () => TestScreen()),
 ];
