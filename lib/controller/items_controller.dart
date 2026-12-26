@@ -53,7 +53,10 @@ class ItemsControllerImp extends ItemsController {
   getItems(Categoriid) async {
     data.clear();
     statusRequest = StatusRequest.loading;
-    var response = await itemsData.getData(Categoriid);
+    var response = await itemsData.getData(
+      Categoriid,
+      myServices.sharedPreferences.getString("id")!,
+    );
     statusRequest = handlingData(response);
     if (StatusRequest.success == statusRequest) {
       if (response['status'] == "success") {

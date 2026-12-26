@@ -24,6 +24,11 @@ class AppLink {
   // ========================= Items ======================================
   static const String itemsserver = "$server/items";
   static const String items = "$itemsserver/items.php";
+
+  // ========================= Favorite ======================================
+  static const String favoriteserver = "$server/favorite";
+  static const String addFavorite = "$favoriteserver/add.php";
+  static const String removeFavorite = "$favoriteserver/remove.php";
 }
 
 // class AppLink {
