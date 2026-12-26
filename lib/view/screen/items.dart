@@ -1,3 +1,4 @@
+import 'package:ecommerce_app/controller/favorite_controller.dart';
 import 'package:ecommerce_app/controller/items_controller.dart';
 import 'package:ecommerce_app/core/class/handlingdataview.dart';
 import 'package:ecommerce_app/data/model/items_model.dart';
@@ -14,6 +15,7 @@ class Items extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     Get.put(ItemsControllerImp());
+    FavoriteController controllerFavorite = Get.put(FavoriteController());
     return Scaffold(
       body: GetBuilder<ItemsControllerImp>(
         builder: (controller) => SafeArea(
@@ -43,10 +45,17 @@ class Items extends StatelessWidget {
                     childAspectRatio: 0.68,
                   ),
                   itemBuilder: (BuildContext context, index) {
-                    return
-                    // شبكة عرض المنتجات
-                    CustomListItemsWidget(
-                      itemsModel: ItemsModel.fromJson(controller.data[index]),
+                    final item = controller.data[index];
+
+                    final String itemId = item['items_id'].toString();
+
+                    final int favoriteValue =
+                        int.tryParse(item['favorite'].toString()) ?? 0;
+
+                    controllerFavorite.setFavorite(itemId, favoriteValue);
+
+                    return CustomListItemsWidget(
+                      itemsModel: ItemsModel.fromJson(item),
                     );
                   },
                 ),

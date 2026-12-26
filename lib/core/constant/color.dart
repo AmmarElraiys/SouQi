@@ -15,4 +15,5 @@ class AppColor {
   static const Color souqicolor = Color(0xFF182344);
   static const Color dotcontrollercolor = Color(0xFFD9DCE8);
   static const Color backgroundcolor = Color(0xFFF8F9FF);
+  static const Color red = Color.fromARGB(255, 243, 7, 7);
 }

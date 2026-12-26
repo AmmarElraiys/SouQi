@@ -1,4 +1,5 @@
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:ecommerce_app/controller/favorite_controller.dart';
 import 'package:ecommerce_app/controller/items_controller.dart';
 import 'package:ecommerce_app/core/constant/color.dart';
 import 'package:ecommerce_app/core/functions/translate_database.dart';
@@ -9,6 +10,7 @@ import 'package:get/get.dart';
 
 class CustomListItemsWidget extends GetView<ItemsControllerImp> {
   final ItemsModel itemsModel;
+
   const CustomListItemsWidget({super.key, required this.itemsModel});
 
   @override
@@ -65,29 +67,39 @@ class CustomListItemsWidget extends GetView<ItemsControllerImp> {
                     ),
 
                     // زر المفضلة
-                    Positioned(
-                      top: 8,
-                      right: 8,
-                      child: Material(
-                        color: Colors.white,
-                        borderRadius: BorderRadius.circular(12),
-                        elevation: 1.5,
-                        child: InkWell(
-                          onTap: () {
-                            debugPrint("إلى سلة المفضلة");
-                            // تبديل حالة المفضلة للمنتج
-                          },
-                          borderRadius: BorderRadius.circular(12),
-                          child: const Padding(
-                            padding: EdgeInsets.all(7),
-                            child: Icon(
-                              Icons.favorite_border,
-                              color: AppColor.primary,
-                              size: 20,
+                    // زر المفضلة
+                    GetBuilder<FavoriteController>(
+                      builder: (favoriteController) {
+                        final itemId = itemsModel.itemsId.toString();
+                        final bool isFav =
+                            favoriteController.isFavorite[itemId] == 1;
+
+                        return PositionedDirectional(
+                          top: 8,
+                          end: 8,
+                          child: Material(
+                            color: Colors.white,
+                            borderRadius: BorderRadius.circular(12),
+                            elevation: 1.5,
+                            child: InkWell(
+                              borderRadius: BorderRadius.circular(12),
+                              onTap: () {
+                                favoriteController.toggleFavorite(itemId);
+                              },
+                              child: Padding(
+                                padding: const EdgeInsets.all(7),
+                                child: Icon(
+                                  isFav
+                                      ? Icons.favorite_rounded
+                                      : Icons.favorite_border_rounded,
+                                  color: isFav ? AppColor.red : Colors.grey,
+                                  size: 20,
+                                ),
+                              ),
                             ),
                           ),
-                        ),
-                      ),
+                        );
+                      },
                     ),
                   ],
                 ),

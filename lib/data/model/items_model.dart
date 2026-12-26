@@ -19,7 +19,8 @@ class ItemsModel {
   String? categoriesNameAr;
   String? categoriesImage;
   String? categoriesDatetime;
-
+  // حقل المفضلة (Favorite)
+  String? favorite;
   ItemsModel({
     this.itemsId,
     this.itemsName,
@@ -38,6 +39,7 @@ class ItemsModel {
     this.categoriesNameAr,
     this.categoriesImage,
     this.categoriesDatetime,
+    this.favorite,
   });
 
   // استقبال البيانات من الـ JSON (قادمة من الـ API لـ View itmesmire)
@@ -60,6 +62,7 @@ class ItemsModel {
     categoriesNameAr = json['categories_name_ar']?.toString();
     categoriesImage = json['categories_image']?.toString();
     categoriesDatetime = json['categories_datetime']?.toString();
+    favorite = json['favorite']?.toString();
   }
 
   // تحويل الكائن إلى JSON
@@ -83,6 +86,7 @@ class ItemsModel {
     data['categories_name_ar'] = categoriesNameAr;
     data['categories_image'] = categoriesImage;
     data['categories_datetime'] = categoriesDatetime;
+    data['favorite'] = favorite;
     return data;
   }
 }
